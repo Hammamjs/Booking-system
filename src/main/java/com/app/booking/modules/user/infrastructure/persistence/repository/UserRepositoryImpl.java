@@ -1,0 +1,63 @@
+package com.app.booking.modules.user.infrastructure.persistence.repository;
+
+import com.app.booking.core.pagination.PaginationRequest;
+import com.app.booking.core.pagination.PaginationResult;
+import com.app.booking.modules.user.domain.model.User;
+import com.app.booking.modules.user.domain.model.UserSearchCriteria;
+import com.app.booking.modules.user.domain.repository.UserRepository;
+import com.app.booking.modules.user.infrastructure.persistence.entity.UserJpaEntity;
+import com.app.booking.modules.user.infrastructure.persistence.mapper.JpaPaginationMapper;
+import com.app.booking.modules.user.infrastructure.persistence.mapper.UserMapper;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public class UserRepositoryImpl implements UserRepository {
+    private final UserJpaRepository repo;
+
+    public UserRepositoryImpl(UserJpaRepository repo) {
+        this.repo = repo;
+    }
+
+
+    @Override
+    public User save(User user) {
+        UserJpaEntity entity = UserMapper.tojPA(user);
+        UserJpaEntity savedUser = this.repo.save(entity);
+        return UserMapper.toDomain(savedUser);
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return repo.findByEmail(email).map(UserMapper::toDomain);
+    }
+
+    @Override
+    public Optional<User> findById(UUID id) {
+        return repo.findById(id).map(UserMapper::toDomain);
+    }
+
+    @Override
+    public PaginationResult<User> findAll(
+            UserSearchCriteria criteria,
+            PaginationRequest pagination
+    ) {
+        var specification = UserSpecification.search(criteria);
+        var pageable = JpaPaginationMapper.toPageable(pagination);
+
+        var result = this.repo.findAll(
+                specification,
+                pageable
+        );
+
+        return JpaPaginationMapper.toResult(result, UserMapper::toDomain);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        this.repo.deleteUserById(id);
+    }
+
+}
