@@ -1,0 +1,25 @@
+services:
+  postgres-db:
+    container_name: bookingApp
+    image: postgres:17
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: postgres # ${POSTGRES_USER}
+      POSTGRES_DB: booking
+      POSTGRES_PASSWORD: password
+    volumes:
+      - var_data:/var/lib/postgresql/data
+  booking-app:
+    build: .
+    depends_on:
+      - postgres-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/booking
+      SPRING_DATASOURCE_USERNAME: ${SPIRNG_DATASOURCE_USERNAME:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${SPIRNG_DATASOURCE_PASSWORD:-password}
+    ports:
+      - "8080:8080"
+
+volumes:
+  var_data:
