@@ -1,15 +1,18 @@
-package com.app.booking.modules.user.application.usecases;
+package com.app.booking.modules.user.application.facade;
 
 import com.app.booking.core.pagination.PaginationResult;
 import com.app.booking.modules.user.api.command.CreateUserCommand;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.application.command.UpdateUserCommand;
+import com.app.booking.modules.user.application.usecases.*;
 import com.app.booking.modules.user.domain.model.UserSearchQuery;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class UserFacade {
     private final FindAllUsersUseCase findAll;
     private final CreateUserUseCase createUser;
@@ -17,19 +20,6 @@ public class UserFacade {
     private final DeleteUserByIdUseCase deleteById;
     private final UpdateUserUseCase update;
 
-    public UserFacade(
-            FindAllUsersUseCase findAll,
-            CreateUserUseCase createUser,
-            FindByIdUseCase findById,
-            DeleteUserByIdUseCase deletedById,
-            UpdateUserUseCase update
-    ) {
-        this.findAll = findAll;
-        this.createUser = createUser;
-        this.findById = findById;
-        this.deleteById = deletedById;
-        this.update = update;
-    }
 
     public UserResult create(CreateUserCommand dto) {
         return this.createUser.execute(dto);

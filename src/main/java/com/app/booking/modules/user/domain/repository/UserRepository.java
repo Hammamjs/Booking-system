@@ -22,4 +22,5 @@ public interface UserRepository {
             PaginationRequest pagination
     );
 
+    boolean existsByEmail(String email);
 }

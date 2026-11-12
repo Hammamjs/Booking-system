@@ -5,7 +5,7 @@ import com.app.booking.modules.user.api.dtos.UserResult;
 
 import java.util.UUID;
 
-public interface UserModuleApi {
+public interface UserApi {
     UserResult findByEmail(String email);
 
     UserResult findById(UUID id);

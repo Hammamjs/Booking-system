@@ -11,7 +11,6 @@ public class UserMapper {
         user.setUsername(entity.getUsername());
         user.setEmail(entity.getEmail());
         user.setRole(entity.getRole());
-        user.setPasswordHash(entity.getPasswordHash());
         user.setDeleted(entity.isDeleted());
         user.setDeletedAt(entity.getDeletedAt());
         user.setCreatedAt(entity.getCreatedAt());

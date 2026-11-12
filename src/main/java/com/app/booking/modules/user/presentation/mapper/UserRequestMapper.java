@@ -2,7 +2,7 @@ package com.app.booking.modules.user.presentation.mapper;
 
 import com.app.booking.core.pagination.PaginationRequest;
 import com.app.booking.core.pagination.SortDirection;
-import com.app.booking.modules.user.application.command.CreateUserCommand;
+import com.app.booking.modules.user.api.command.CreateUserCommand;
 import com.app.booking.modules.user.application.command.UpdateUserCommand;
 import com.app.booking.modules.user.domain.model.UserSearchCriteria;
 import com.app.booking.modules.user.domain.model.UserSearchQuery;

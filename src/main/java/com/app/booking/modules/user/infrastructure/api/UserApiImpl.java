@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.infrastructure.api;
 
-import com.app.booking.modules.user.api.UserModuleApi;
+import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.command.CreateUserCommand;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.application.usecases.CreateUserUseCase;
@@ -12,14 +12,14 @@ import org.springframework.stereotype.Component;
 import java.util.UUID;
 
 @Component
-public class UserModuleApiImpl implements UserModuleApi {
+public class UserApiImpl implements UserApi {
 
     private final FindUserByEmailUseCase findByEmail;
     private final FindByIdUseCase findById;
     private final CreateUserUseCase create;
     private final UserRepository repository;
 
-    public UserModuleApiImpl(FindUserByEmailUseCase findByEmail, FindByIdUseCase findById, UserRepository repository, CreateUserUseCase create) {
+    public UserApiImpl(FindUserByEmailUseCase findByEmail, FindByIdUseCase findById, UserRepository repository, CreateUserUseCase create) {
         this.findByEmail = findByEmail;
         this.findById = findById;
         this.repository = repository;

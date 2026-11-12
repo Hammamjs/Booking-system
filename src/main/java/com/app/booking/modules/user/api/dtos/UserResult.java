@@ -1,4 +1,4 @@
-package com.app.booking.modules.user.application.command;
+package com.app.booking.modules.user.api.dtos;
 
 import com.app.booking.modules.user.domain.model.Role;
 import com.app.booking.modules.user.domain.model.User;
@@ -10,9 +10,10 @@ public record UserResult(
         String username,
         String email,
         Role role,
+        boolean isEmailVerified,
         Boolean isDeleted
 ) {
     public static UserResult toResponse(User user) {
-        return new UserResult(user.getId(), user.getUsername(), user.getEmail(), user.getRole(), user.isDeleted());
+        return new UserResult(user.getId(), user.getUsername(), user.getEmail(), user.getRole(), user.isEmailVerified(), user.isDeleted());
     }
 }
