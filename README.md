@@ -172,13 +172,13 @@ Shared code that every module can use:
 
 This is the module to copy when building a new one.
 
-| Layer            | Contents                                                                                                                         |
-|------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `api`            | `UserModuleApi`, the contract other modules use. Implemented by `UserModuleApiImpl` in `application/services`                    |
-| `application`    | `CreateUserCommand`, `UserResult`, `UserFacade`, and five use cases: create, delete by id, find all, find by id, find by email   |
-| `domain`         | `User` and `Role` models, `UserRepository` interface, `EmailAlreadyExistException` and `UserNotFoundException`                   |
-| `infrastructure` | `UserJpaEntity`, `UserMapper`, `UserJpaRepository` (Spring Data) and `UserRepositoryImpl`, which implements the domain interface |
-| `presentation`   | `UserController`, `CreateUserRequest`, `GetByIdRequest`, `UserRequestMapper`                                                     |
+| Layer            | Contents                                                                                                                               |
+|------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `api`            | `UserApi`, the contract other modules use. Implemented by `UserApiImpl` in `application/services`                                      |
+| `application`    | `CreateUserCommand`, `UserResult`, `UserFacade`, and five use cases: create, delete by id, find all, find by id, find by email         |
+| `domain`         | `User` and `Role` models, `UserRepository` interface, `EmailAlreadyExistException` and `UserNotFoundException`                         |
+| `infrastructure` | `UserJpaEntity`, `UserMapper`, `CredentialJpaRepository` (Spring Data) and `UserRepositoryImpl`, which implements the domain interface |
+| `presentation`   | `UserController`, `CreateUserRequest`, `GetByIdRequest`, `UserRequestMapper`                                                           |
 
 ### Tests
 

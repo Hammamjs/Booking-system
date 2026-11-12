@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.application.usecases;
 
-import com.app.booking.modules.user.domain.exception.UserNotFoundException;
+import com.app.booking.modules.user.api.exception.UserNotFoundException;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.repository.UserRepository;
 import org.junit.jupiter.api.Test;

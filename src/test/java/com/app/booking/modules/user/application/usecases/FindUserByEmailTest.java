@@ -1,7 +1,7 @@
 package com.app.booking.modules.user.application.usecases;
 
-import com.app.booking.modules.user.application.command.UserResult;
-import com.app.booking.modules.user.domain.exception.UserNotFoundException;
+import com.app.booking.modules.user.api.dtos.UserResult;
+import com.app.booking.modules.user.api.exception.UserNotFoundException;
 import com.app.booking.modules.user.domain.model.Role;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.repository.UserRepository;

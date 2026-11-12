@@ -3,7 +3,7 @@ package com.app.booking.modules.user.application.usecases;
 import com.app.booking.core.pagination.PaginationRequest;
 import com.app.booking.core.pagination.PaginationResult;
 import com.app.booking.core.pagination.SortDirection;
-import com.app.booking.modules.user.application.command.UserResult;
+import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.domain.model.Role;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.model.UserSearchCriteria;

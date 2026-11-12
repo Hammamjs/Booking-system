@@ -15,6 +15,7 @@ services:
     depends_on:
       - postgres-db
     environment:
+      HASH_STRENGTH: ${HASH_STRENGTH:-12}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/booking
       SPRING_DATASOURCE_USERNAME: ${SPIRNG_DATASOURCE_USERNAME:-postgres}
       SPRING_DATASOURCE_PASSWORD: ${SPIRNG_DATASOURCE_PASSWORD:-password}
