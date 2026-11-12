@@ -8,18 +8,16 @@ import com.app.booking.modules.user.domain.repository.UserRepository;
 import com.app.booking.modules.user.infrastructure.persistence.entity.UserJpaEntity;
 import com.app.booking.modules.user.infrastructure.persistence.mapper.JpaPaginationMapper;
 import com.app.booking.modules.user.infrastructure.persistence.mapper.UserMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@RequiredArgsConstructor
 public class UserRepositoryImpl implements UserRepository {
     private final UserJpaRepository repo;
-
-    public UserRepositoryImpl(UserJpaRepository repo) {
-        this.repo = repo;
-    }
 
 
     @Override
@@ -58,6 +56,11 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public void deleteById(UUID id) {
         this.repo.deleteUserById(id);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return this.repo.existsByEmail(email);
     }
 
 }

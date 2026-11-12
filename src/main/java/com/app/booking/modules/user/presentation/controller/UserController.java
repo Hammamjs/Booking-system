@@ -1,8 +1,9 @@
 package com.app.booking.modules.user.presentation.controller;
 
 import com.app.booking.core.infrastructure.response.ApiResponse;
+import com.app.booking.core.infrastructure.web.ApiPath;
 import com.app.booking.core.pagination.PaginationResult;
-import com.app.booking.modules.user.application.command.UserResult;
+import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.application.facade.UserFacade;
 import com.app.booking.modules.user.presentation.dto.CreateUserRequest;
 import com.app.booking.modules.user.presentation.dto.UpdateUserRequest;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/users")
+@RequestMapping(ApiPath.USERS)
 public class UserController {
     private final UserFacade facade;
     private final UserRequestMapper mapper;

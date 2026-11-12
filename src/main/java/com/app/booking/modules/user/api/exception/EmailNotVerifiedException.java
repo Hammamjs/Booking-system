@@ -1,4 +1,9 @@
 package com.app.booking.modules.user.api.exception;
 
-public class EmailNotVerifiedException {
+import com.app.booking.core.exceptions.AppException;
+
+public class EmailNotVerifiedException extends AppException {
+    public EmailNotVerifiedException() {
+        super(UserError.EMAIL_NOT_VERIFIED);
+    }
 }

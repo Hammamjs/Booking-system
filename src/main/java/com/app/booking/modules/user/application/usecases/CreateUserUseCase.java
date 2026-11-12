@@ -1,9 +1,9 @@
 package com.app.booking.modules.user.application.usecases;
 
 import com.app.booking.core.usecase.UseCase;
-import com.app.booking.modules.user.application.command.CreateUserCommand;
-import com.app.booking.modules.user.application.command.UserResult;
-import com.app.booking.modules.user.domain.exception.EmailAlreadyExistException;
+import com.app.booking.modules.user.api.command.CreateUserCommand;
+import com.app.booking.modules.user.api.dtos.UserResult;
+import com.app.booking.modules.user.api.exception.EmailAlreadyExistException;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.repository.UserRepository;
 import org.springframework.stereotype.Component;

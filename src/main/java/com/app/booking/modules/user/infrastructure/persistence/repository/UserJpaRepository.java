@@ -11,4 +11,6 @@ public interface UserJpaRepository extends JpaRepository<UserJpaEntity, UUID>, J
     Optional<UserJpaEntity> findByEmail(String email);
 
     void deleteUserById(UUID id);
+
+    boolean existsByEmail(String email);
 }

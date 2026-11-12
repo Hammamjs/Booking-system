@@ -12,11 +12,12 @@ public class User {
 
     private String email;
 
-    private String passwordHash;
-
     private Role role = Role.USER;
 
     private boolean isDeleted = false;
+
+    private boolean isEmailVerified;
+    private Date emailVerifiedAt;
 
     private Instant deletedAt;
 
@@ -61,14 +62,6 @@ public class User {
         this.email = email;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
-
     public Role getRole() {
         return role;
     }
@@ -83,6 +76,18 @@ public class User {
 
     public void setDeleted(boolean deleted) {
         isDeleted = deleted;
+    }
+
+    public boolean isEmailVerified() {
+        return this.isEmailVerified;
+    }
+
+    public void setEmailVerified() {
+        this.isEmailVerified = true;
+    }
+
+    public void setEmailVerifiedAt(Date verifiedAt) {
+        this.emailVerifiedAt = verifiedAt;
     }
 
     public Instant getDeletedAt() {

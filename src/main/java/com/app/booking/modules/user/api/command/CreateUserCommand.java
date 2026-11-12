@@ -1,4 +1,4 @@
-package com.app.booking.modules.user.application.command;
+package com.app.booking.modules.user.api.command;
 
 import com.app.booking.modules.user.domain.model.Role;
 
