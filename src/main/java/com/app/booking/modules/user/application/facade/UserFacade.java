@@ -1,10 +1,9 @@
-package com.app.booking.modules.user.application.facade;
+package com.app.booking.modules.user.application.usecases;
 
 import com.app.booking.core.pagination.PaginationResult;
-import com.app.booking.modules.user.application.command.CreateUserCommand;
+import com.app.booking.modules.user.api.command.CreateUserCommand;
+import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.application.command.UpdateUserCommand;
-import com.app.booking.modules.user.application.command.UserResult;
-import com.app.booking.modules.user.application.usecases.*;
 import com.app.booking.modules.user.domain.model.UserSearchQuery;
 import org.springframework.stereotype.Service;
 
