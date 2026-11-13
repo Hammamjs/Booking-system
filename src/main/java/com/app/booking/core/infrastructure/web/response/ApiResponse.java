@@ -1,4 +1,4 @@
-package com.app.booking.core.infrastructure.response;
+package com.app.booking.core.infrastructure.web.response;
 
 public record ApiResponse<T>(
         boolean success,

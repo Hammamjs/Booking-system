@@ -1,4 +1,4 @@
-package com.app.booking.core.exceptions;
+package com.app.booking.core.domain.exception;
 
 public enum ErrorCategory {
     NOT_FOUND,

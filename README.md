@@ -55,7 +55,7 @@ Shared code that every module can use:
 | Package                   | Contents                                                                                             |
 |---------------------------|------------------------------------------------------------------------------------------------------|
 | `core.exceptions`         | `AppException`, `BusinessException`, `ValidationException`, `ResourceNotFoundException`, `ErrorCode` |
-| `core.infrastructure.web` | `GlobalExceptionHandler`, `SecurityConfig`                                                           |
+| `core.infrastructure.web` | `GlobalExceptionHandler`, `SecurityConfiguration`                                                    |
 | `core.usecase`            | `UseCase`, the base interface for use cases                                                          |
 
 ## 4. Current project structure

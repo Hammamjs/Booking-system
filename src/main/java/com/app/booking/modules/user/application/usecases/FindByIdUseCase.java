@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.application.usecases;
 
-import com.app.booking.core.usecase.UseCase;
+import com.app.booking.core.application.usecase.UseCase;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.api.exception.UserNotFoundException;
 import com.app.booking.modules.user.domain.model.User;

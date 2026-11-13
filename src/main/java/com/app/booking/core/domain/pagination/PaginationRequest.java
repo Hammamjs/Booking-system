@@ -1,4 +1,4 @@
-package com.app.booking.core.pagination;
+package com.app.booking.core.domain.pagination;
 
 public record PaginationRequest(
         int page,

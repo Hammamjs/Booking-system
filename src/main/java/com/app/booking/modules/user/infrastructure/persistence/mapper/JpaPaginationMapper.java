@@ -1,7 +1,7 @@
 package com.app.booking.modules.user.infrastructure.persistence.mapper;
 
-import com.app.booking.core.pagination.PaginationRequest;
-import com.app.booking.core.pagination.PaginationResult;
+import com.app.booking.core.domain.pagination.PaginationRequest;
+import com.app.booking.core.domain.pagination.PaginationResult;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
