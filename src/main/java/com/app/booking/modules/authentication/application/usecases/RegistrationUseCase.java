@@ -1,6 +1,6 @@
 package com.app.booking.modules.authentication.application.usecases;
 
-import com.app.booking.core.usecase.UseCase;
+import com.app.booking.core.application.usecase.UseCase;
 import com.app.booking.modules.authentication.application.command.RegistrationCommand;
 import com.app.booking.modules.authentication.domain.model.Credential;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;

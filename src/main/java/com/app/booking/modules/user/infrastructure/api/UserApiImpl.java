@@ -7,24 +7,19 @@ import com.app.booking.modules.user.application.usecases.CreateUserUseCase;
 import com.app.booking.modules.user.application.usecases.FindByIdUseCase;
 import com.app.booking.modules.user.application.usecases.FindUserByEmailUseCase;
 import com.app.booking.modules.user.domain.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
 @Component
+@RequiredArgsConstructor
 public class UserApiImpl implements UserApi {
 
     private final FindUserByEmailUseCase findByEmail;
     private final FindByIdUseCase findById;
     private final CreateUserUseCase create;
     private final UserRepository repository;
-
-    public UserApiImpl(FindUserByEmailUseCase findByEmail, FindByIdUseCase findById, UserRepository repository, CreateUserUseCase create) {
-        this.findByEmail = findByEmail;
-        this.findById = findById;
-        this.repository = repository;
-        this.create = create;
-    }
 
 
     @Override

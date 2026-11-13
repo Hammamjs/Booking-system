@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.presentation.dto;
 
-import com.app.booking.core.pagination.SortDirection;
+import com.app.booking.core.domain.pagination.SortDirection;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 

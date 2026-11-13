@@ -1,4 +1,4 @@
-package com.app.booking.core.pagination;
+package com.app.booking.core.domain.pagination;
 
 import java.util.List;
 

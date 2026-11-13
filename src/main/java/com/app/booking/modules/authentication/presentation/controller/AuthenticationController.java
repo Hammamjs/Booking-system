@@ -1,7 +1,7 @@
 package com.app.booking.modules.authentication.presentation.controller;
 
-import com.app.booking.core.infrastructure.response.ApiResponse;
-import com.app.booking.core.infrastructure.web.ApiPath;
+import com.app.booking.core.infrastructure.web.ApiRoutes;
+import com.app.booking.core.infrastructure.web.response.ApiResponse;
 import com.app.booking.modules.authentication.application.command.RegistrationCommand;
 import com.app.booking.modules.authentication.application.usecases.RegistrationUseCase;
 import com.app.booking.modules.authentication.presentation.dto.RegistrationDto;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(ApiPath.AUTHENTICATION)
+@RequestMapping(ApiRoutes.AUTHENTICATION)
 @RequiredArgsConstructor
 public class AuthenticationController {
 

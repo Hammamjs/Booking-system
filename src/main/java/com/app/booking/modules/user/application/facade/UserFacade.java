@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.application.facade;
 
-import com.app.booking.core.pagination.PaginationResult;
+import com.app.booking.core.domain.pagination.PaginationResult;
 import com.app.booking.modules.user.api.command.CreateUserCommand;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.application.command.UpdateUserCommand;
