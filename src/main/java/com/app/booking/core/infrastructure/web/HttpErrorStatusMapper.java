@@ -1,22 +1,19 @@
 package com.app.booking.core.infrastructure.web;
 
-import com.app.booking.core.exceptions.CoreError;
-import com.app.booking.core.exceptions.ErrorCode;
+import com.app.booking.core.exceptions.ErrorCategory;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
 
+@Component
 public class HttpErrorStatusMapper {
-    public HttpStatus resolve(ErrorCode errorCode) {
-        if (errorCode instanceof CoreError coreError) {
-            return switch (coreError) {
-                case RESOURCE_NOT_FOUND -> HttpStatus.NOT_FOUND;
-                case VALIDATION_ERROR -> HttpStatus.UNPROCESSABLE_CONTENT;
-                case INTERNAL_ERROR -> HttpStatus.INTERNAL_SERVER_ERROR;
-            };
-        }
-        return switch (errorCode.getCode()) {
-            case "USER_NOT_FOUND" -> HttpStatus.NOT_FOUND;
-            case "EMAIL_ALREADY_EXISTS" -> HttpStatus.CONFLICT;
-            default -> HttpStatus.BAD_REQUEST;
+    public HttpStatus toHttpStatus(ErrorCategory category) {
+        return switch (category) {
+            case VALIDATION -> HttpStatus.UNPROCESSABLE_CONTENT;
+            case NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case CONFLICT -> HttpStatus.CONFLICT;
+            case UNAUTHORIZED -> HttpStatus.UNAUTHORIZED;
+            case FORBIDDEN -> HttpStatus.FORBIDDEN;
+            case INTERNAL -> HttpStatus.INTERNAL_SERVER_ERROR;
         };
     }
 }
