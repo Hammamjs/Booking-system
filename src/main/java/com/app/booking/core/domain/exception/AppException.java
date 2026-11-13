@@ -1,4 +1,4 @@
-package com.app.booking.core.exceptions;
+package com.app.booking.core.domain.exception;
 
 public abstract class AppException extends RuntimeException {
     private final ErrorCode errorCode;
@@ -16,5 +16,5 @@ public abstract class AppException extends RuntimeException {
     public ErrorCode getErrorCode() {
         return errorCode;
     }
-    
+
 }

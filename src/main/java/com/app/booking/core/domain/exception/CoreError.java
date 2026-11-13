@@ -1,4 +1,4 @@
-package com.app.booking.core.exceptions;
+package com.app.booking.core.domain.exception;
 
 public enum CoreError implements ErrorCode {
     RESOURCE_NOT_FOUND("RESOURCE_NOT_FOUND", "Resource not found", ErrorCategory.NOT_FOUND),

@@ -1,7 +1,7 @@
 package com.app.booking.modules.authentication.domain.exception;
 
-import com.app.booking.core.exceptions.ErrorCategory;
-import com.app.booking.core.exceptions.ErrorCode;
+import com.app.booking.core.domain.exception.ErrorCategory;
+import com.app.booking.core.domain.exception.ErrorCode;
 
 public enum AuthenticationError implements ErrorCode {
     INVALID_CREDENTIAL("INVALID_CREDENTIAL", "Invalid credentials", ErrorCategory.VALIDATION);

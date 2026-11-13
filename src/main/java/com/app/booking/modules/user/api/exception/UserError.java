@@ -1,7 +1,7 @@
 package com.app.booking.modules.user.api.exception;
 
-import com.app.booking.core.exceptions.ErrorCategory;
-import com.app.booking.core.exceptions.ErrorCode;
+import com.app.booking.core.domain.exception.ErrorCategory;
+import com.app.booking.core.domain.exception.ErrorCode;
 
 public enum UserError implements ErrorCode {
     USER_NOT_FOUND("USER_NOT_FOUND", "User not found", ErrorCategory.NOT_FOUND),

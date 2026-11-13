@@ -1,6 +1,6 @@
 package com.app.booking.core.infrastructure.web;
 
-import com.app.booking.core.exceptions.ErrorCategory;
+import com.app.booking.core.domain.exception.ErrorCategory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 

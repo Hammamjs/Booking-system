@@ -1,7 +1,7 @@
 package com.app.booking.modules.user.infrastructure.persistence.repository;
 
-import com.app.booking.core.pagination.PaginationRequest;
-import com.app.booking.core.pagination.PaginationResult;
+import com.app.booking.core.domain.pagination.PaginationRequest;
+import com.app.booking.core.domain.pagination.PaginationResult;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.model.UserSearchCriteria;
 import com.app.booking.modules.user.domain.repository.UserRepository;

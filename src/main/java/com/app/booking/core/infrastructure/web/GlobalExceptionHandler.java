@@ -1,8 +1,8 @@
 package com.app.booking.core.infrastructure.web;
 
-import com.app.booking.core.exceptions.AppException;
-import com.app.booking.core.exceptions.ErrorCode;
-import com.app.booking.core.infrastructure.response.ApiResponse;
+import com.app.booking.core.domain.exception.AppException;
+import com.app.booking.core.domain.exception.ErrorCode;
+import com.app.booking.core.infrastructure.web.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
