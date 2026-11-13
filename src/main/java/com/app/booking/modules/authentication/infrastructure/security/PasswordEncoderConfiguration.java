@@ -11,7 +11,7 @@ public class PasswordEncoderConfiguration {
 
     private final int hashingStrength;
 
-    public PasswordEncoderConfiguration(@Value("${HASH_STRENGTH}") int hashingStrength) {
+    public PasswordEncoderConfiguration(@Value("${HASH_STRENGTH:12}") int hashingStrength) {
         this.hashingStrength = hashingStrength;
     }
 

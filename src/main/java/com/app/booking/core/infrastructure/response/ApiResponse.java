@@ -2,6 +2,7 @@ package com.app.booking.core.infrastructure.response;
 
 public record ApiResponse<T>(
         boolean success,
+        String code,
         String message,
         T data
 ) {
@@ -9,6 +10,7 @@ public record ApiResponse<T>(
     public static <T> ApiResponse<T> success(T data) {
         return new ApiResponse<>(
                 true,
+                "SUCCESS",
                 "Request successful",
                 data
         );
@@ -17,15 +19,17 @@ public record ApiResponse<T>(
     public static <T> ApiResponse<T> success(String message, T data) {
         return new ApiResponse<>(
                 true,
+                "SUCCESS",
                 message,
                 data
         );
     }
 
 
-    public static <T> ApiResponse<T> ApiError(String message) {
+    public static <T> ApiResponse<T> error(String code, String message) {
         return new ApiResponse<>(
                 false,
+                code,
                 message,
                 null
         );
