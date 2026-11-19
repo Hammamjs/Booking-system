@@ -1,4 +1,4 @@
-package com.app.booking.modules.authentication.application;
+package com.app.booking.modules.authentication.application.usecases;
 
 
 import com.app.booking.modules.authentication.application.command.LoginCommand;
@@ -6,7 +6,6 @@ import com.app.booking.modules.authentication.application.dto.LoginResult;
 import com.app.booking.modules.authentication.application.port.out.JwtToken;
 import com.app.booking.modules.authentication.application.port.out.RefreshTokenGenerator;
 import com.app.booking.modules.authentication.application.port.out.TokenHasher;
-import com.app.booking.modules.authentication.application.usecases.LoginUseCase;
 import com.app.booking.modules.authentication.domain.model.Credential;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
 import com.app.booking.modules.authentication.domain.repository.RefreshTokenRepository;

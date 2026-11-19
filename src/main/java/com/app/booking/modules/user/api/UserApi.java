@@ -13,4 +13,6 @@ public interface UserApi {
     boolean existsByEmail(String email);
 
     UserResult createUser(CreateUserCommand command);
+
+    void setVerified(UUID userId);
 }

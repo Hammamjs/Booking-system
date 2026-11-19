@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Booking API
-  description: API documentation for the Booking application
+  description: API documentation for the Modular Monolith Booking Platform backend
   version: 1.0.0
 
 servers:
@@ -9,66 +9,201 @@ servers:
     description: Local development server
 
 tags:
+  - name: Authentication
+    description: User registration, email activation, and token-based login operations
   - name: Users
-    description: User management operations
+    description: User management and query operations
 
 paths:
+  /authentication/register:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user account
+      description: Creates a new user, hashes credentials, stores a hashed activation token in Redis, and triggers an activation email via the notification module
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+      responses:
+        '201':
+          description: User registered and activation email dispatched
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseOfVoid'
+        '400':
+          description: Validation error or invalid payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '409':
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+
+  /authentication/activate:
+    get:
+      tags:
+        - Authentication
+      summary: Activate user account
+      description: Validates the activation token against Redis, marks the user email as verified, and removes the token
+      operationId: activateAccount
+      parameters:
+        - name: token
+          in: query
+          required: true
+          description: Account activation token sent via email
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        '200':
+          description: Account successfully activated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseOfVoid'
+        '400':
+          description: Invalid, missing, or expired activation token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '404':
+          description: Associated user not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+
+  /authentication/login:
+    post:
+      tags:
+        - Authentication
+      summary: Authenticate user and issue tokens
+      description: Verifies user existence, email verification status, and credentials, then issues access and refresh tokens
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseOfAuthTokenResponse'
+        '400':
+          description: Invalid credentials or validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '403':
+          description: Email not verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+
   /users:
     get:
       tags:
         - Users
       summary: Get users with pagination and search
-      description: Retrieves a paginated list of registered users based on search criteria
+      description: Retrieves a paginated and sorted list of users based on search criteria
       operationId: getUsers
+      security:
+        - bearerAuth: [ ]
       parameters:
         - name: page
           in: query
           description: Page number (0-indexed)
           schema:
             type: integer
+            minimum: 0
             default: 0
         - name: size
           in: query
           description: Number of items per page
           schema:
             type: integer
+            minimum: 1
             default: 10
-        # Add any other query parameters defined in UserSearchRequest if needed
+        - name: sortBy
+          in: query
+          description: Field name to sort by
+          schema:
+            type: string
+        - name: sortDirection
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [ ASC, DESC ]
+            default: ASC
       responses:
         '200':
           description: Successfully retrieved users
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                    example: true
-                  message:
-                    type: string
-                    example: Users retrieved successfully
-                  data:
-                    $ref: '#/components/schemas/PaginationResultOfUserResult'
+                $ref: '#/components/schemas/ApiResponseOfPaginationResultOfUserResult'
         '401':
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
 
     post:
       tags:
         - Users
       summary: Create a new user
-      description: Registers a new user in the system
+      description: Creates a new user record via the user module
       operationId: createUser
+      security:
+        - bearerAuth: [ ]
       requestBody:
         required: true
         content:
@@ -81,34 +216,25 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                    example: true
-                  message:
-                    type: string
-                    example: User created successfully
-                  data:
-                    $ref: '#/components/schemas/UserResult'
+                $ref: '#/components/schemas/ApiResponseOfUserResult'
         '400':
           description: Validation error or invalid payload
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '409':
           description: Email already exists
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
 
   /users/{id}:
     get:
@@ -117,6 +243,8 @@ paths:
       summary: Get user by ID
       description: Retrieves a single user by their unique UUID
       operationId: getUserById
+      security:
+        - bearerAuth: [ ]
       parameters:
         - name: id
           in: path
@@ -131,28 +259,19 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                    example: true
-                  message:
-                    type: string
-                    nullable: true
-                  data:
-                    $ref: '#/components/schemas/UserResult'
+                $ref: '#/components/schemas/ApiResponseOfUserResult'
         '404':
           description: User not found
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
 
     patch:
       tags:
@@ -160,6 +279,8 @@ paths:
       summary: Update an existing user
       description: Updates user details partially by ID
       operationId: updateUser
+      security:
+        - bearerAuth: [ ]
       parameters:
         - name: id
           in: path
@@ -180,34 +301,25 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                    example: true
-                  message:
-                    type: string
-                    nullable: true
-                  data:
-                    $ref: '#/components/schemas/UserResult'
+                $ref: '#/components/schemas/ApiResponseOfUserResult'
         '400':
           description: Validation error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '404':
           description: User not found
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
 
     delete:
       tags:
@@ -215,6 +327,8 @@ paths:
       summary: Delete user by ID
       description: Deletes an existing user by their unique UUID
       operationId: deleteUserById
+      security:
+        - bearerAuth: [ ]
       parameters:
         - name: id
           in: path
@@ -231,16 +345,72 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
         '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/ApiErrorResponse'
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
+    RegistrationRequest:
+      type: object
+      required:
+        - username
+        - email
+        - password
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 30
+          example: john_doe
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: StrongPass123!
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        password:
+          type: string
+          format: password
+          example: StrongPass123!
+
+    AuthTokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        refreshToken:
+          type: string
+          example: dG9rZW5fcmVmcmVzaF9leGFtcGxl
+        tokenType:
+          type: string
+          example: Bearer
+
     CreateUserRequest:
       type: object
       required:
@@ -286,16 +456,23 @@ components:
           type: string
           format: uuid
           example: 123e4567-e89b-12d3-a456-426614174000
+        username:
+          type: string
+          example: john_doe
         email:
           type: string
           format: email
           example: user@example.com
-        username:
-          type: string
-          example: john_doe
         role:
           type: string
+          enum: [ ADMIN, USER, MANAGER ]
           example: USER
+        isEmailVerified:
+          type: boolean
+          example: true
+        isDeleted:
+          type: boolean
+          example: false
 
     PaginationResultOfUserResult:
       type: object
@@ -317,18 +494,77 @@ components:
           type: integer
           example: 5
 
-    ErrorResponse:
+    ApiResponseOfVoid:
       type: object
       properties:
-        timestamp:
+        success:
+          type: boolean
+          example: true
+        code:
           type: string
-          format: date-time
-        status:
-          type: integer
-          example: 400
-        error:
+          example: SUCCESS
+        message:
           type: string
-          example: Bad Request
+          example: Request successful
+        data:
+          type: 'null'
+
+    ApiResponseOfUserResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        code:
+          type: string
+          example: SUCCESS
+        message:
+          type: string
+          example: Request successful
+        data:
+          $ref: '#/components/schemas/UserResult'
+
+    ApiResponseOfPaginationResultOfUserResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        code:
+          type: string
+          example: SUCCESS
+        message:
+          type: string
+          example: Request successful
+        data:
+          $ref: '#/components/schemas/PaginationResultOfUserResult'
+
+    ApiResponseOfAuthTokenResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        code:
+          type: string
+          example: SUCCESS
+        message:
+          type: string
+          example: Authentication successful
+        data:
+          $ref: '#/components/schemas/AuthTokenResponse'
+
+    ApiErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        code:
+          type: string
+          example: VALIDATION_ERROR
         message:
           type: string
           example: Validation failed
+        data:
+          type: 'null'
