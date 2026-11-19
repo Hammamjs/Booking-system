@@ -1,4 +1,4 @@
-package com.app.booking.modules.authentication.infrastructure.security;
+package com.app.booking.modules.authentication.infrastructure.security.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

@@ -7,7 +7,7 @@ public class Credential {
     private UUID userId;
     private String passwordHash;
 
-    protected Credential() {
+    public Credential() {
     }
 
     public Credential(UUID userId, String passwordHash) {
