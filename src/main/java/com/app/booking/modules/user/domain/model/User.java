@@ -78,12 +78,16 @@ public class User {
         isDeleted = deleted;
     }
 
-    public boolean isEmailVerified() {
+    public boolean getEmailVerified() {
         return this.isEmailVerified;
     }
 
-    public void setEmailVerified() {
-        this.isEmailVerified = true;
+    public void setEmailVerified(boolean isVerified) {
+        this.isEmailVerified = isVerified;
+    }
+
+    public Date getEmailVerifiedAt() {
+        return emailVerifiedAt;
     }
 
     public void setEmailVerifiedAt(Date verifiedAt) {
