@@ -7,7 +7,7 @@ public class ApiRoutes {
     public static final String BASE_PATH = API_PREFIX + API_VERSION;
 
     public static final String USERS = BASE_PATH + "/users";
-    public static final String AUTHENTICATION = BASE_PATH + "/authentication";
+    public static final String AUTHENTICATION = BASE_PATH + "/auth";
 
 
     private ApiRoutes() {

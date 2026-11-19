@@ -1,0 +1,110 @@
+package com.app.booking.modules.authentication.application.usecases;
+
+
+import com.app.booking.modules.authentication.application.command.LoginCommand;
+import com.app.booking.modules.authentication.application.dto.LoginResult;
+import com.app.booking.modules.authentication.application.port.out.JwtToken;
+import com.app.booking.modules.authentication.application.port.out.RefreshTokenGenerator;
+import com.app.booking.modules.authentication.application.port.out.TokenHasher;
+import com.app.booking.modules.authentication.domain.model.Credential;
+import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
+import com.app.booking.modules.authentication.domain.repository.RefreshTokenRepository;
+import com.app.booking.modules.user.api.UserApi;
+import com.app.booking.modules.user.api.dtos.UserResult;
+import com.app.booking.modules.user.api.exception.EmailNotVerifiedException;
+import com.app.booking.modules.user.domain.model.Role;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class LoginUseCaseTest {
+
+    @Mock
+    private CredentialRepository credentialRepository;
+
+    @Mock
+    private RefreshTokenRepository refreshTokenRepository;
+
+    @Mock
+    private RefreshTokenGenerator refreshTokenGenerator;
+
+    @Mock
+    private TokenHasher hasher;
+
+    @Mock
+    private JwtToken token;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private UserApi api;
+
+    @InjectMocks
+    private LoginUseCase useCase;
+
+    @Test
+    void shouldReturnMessageWhenRegistrationSuccessfully() {
+        var command = new LoginCommand("test@email.com", "pass12345");
+
+        UUID id = UUID.randomUUID();
+
+        var user = new UserResult(id, "test", "test@gmail.com", Role.USER, true, false);
+
+        var credential = new Credential();
+
+        credential.setPasswordHash("hashed-password");
+
+        when(api.findByEmail(command.email())).thenReturn(user);
+
+        when(credentialRepository.findByUserId(user.id())).thenReturn(Optional.of(credential));
+
+        when(passwordEncoder.matches("pass12345", "hashed-password")).thenReturn(true);
+
+        when(token.generateAccessToken(user.id())).thenReturn("access-token");
+
+        when(refreshTokenGenerator.generate()).thenReturn("raw-refresh-token");
+
+        when(hasher.hash("raw-refresh-token")).thenReturn("hashed-refresh-token");
+
+        LoginResult result = useCase.execute(command);
+
+        assertNotNull(result);
+        assertEquals("access-token", result.accessToken());
+        assertEquals("raw-refresh-token", result.refreshToken());
+        assertEquals(user, result.user());
+
+        verify(refreshTokenRepository).save(argThat(savedToken ->
+                savedToken.getUserId().equals(user.id())
+                        && savedToken.getTokenHash().equals("hashed-refresh-token")
+                        && savedToken.getExpiresAt() != null
+        ));
+    }
+
+    @Test
+    void shouldThrowWhenEmailNotVerified() {
+        var command = new LoginCommand("test@gmail.com", "pass12345");
+
+        UUID id = UUID.randomUUID();
+
+        var user = new UserResult(id, "test", "test@gmail.com", Role.USER, false, false);
+
+        when(api.findByEmail(command.email())).thenReturn(user);
+
+        assertThrows(EmailNotVerifiedException.class, () -> useCase.execute(command));
+
+        verify(credentialRepository, never()).findByUserId(any());
+
+    }
+}
