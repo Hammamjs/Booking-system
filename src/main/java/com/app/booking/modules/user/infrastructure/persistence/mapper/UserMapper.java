@@ -13,6 +13,8 @@ public class UserMapper {
         user.setRole(entity.getRole());
         user.setDeleted(entity.isDeleted());
         user.setDeletedAt(entity.getDeletedAt());
+        user.setEmailVerifiedAt(entity.getEmailVerifiedAt());
+        user.setEmailVerified(entity.isEmailVerified());
         user.setCreatedAt(entity.getCreatedAt());
         user.setUpdatedAt(entity.getUpdatedAt());
 
@@ -27,7 +29,9 @@ public class UserMapper {
         entity.setEmail(user.getEmail());
         entity.setRole(user.getRole());
         entity.setDeleted(user.isDeleted());
-        entity.setDeletedAt(entity.getDeletedAt());
+        entity.setEmailVerifiedAt(user.getEmailVerifiedAt());
+        entity.setEmailVerified(user.getEmailVerified());
+        entity.setDeletedAt(user.getDeletedAt());
 
         return entity;
     }
