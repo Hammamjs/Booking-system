@@ -4,7 +4,33 @@ import com.app.booking.core.domain.exception.ErrorCategory;
 import com.app.booking.core.domain.exception.ErrorCode;
 
 public enum AuthenticationError implements ErrorCode {
-    INVALID_CREDENTIAL("INVALID_CREDENTIAL", "Invalid credentials", ErrorCategory.VALIDATION);
+
+    INVALID_CREDENTIAL(
+            "INVALID_CREDENTIAL",
+            "Invalid credentials",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
+    CREDENTIAL_NOT_FOUND(
+            "CREDENTIAL_NOT_FOUND",
+            "Credential not found",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
+    INVALID_LINK_ACTIVATION(
+            "INVALID_LINK_ACTIVATION",
+            "Invalid activation link",
+            ErrorCategory.VALIDATION
+    ),
+
+    INVALID_OR_EXPIRED_TOKEN("INVALID_OR_EXPIRED_TOKEN", "Invalid or expired token", ErrorCategory.VALIDATION),
+
+    REFRESH_TOKEN_NOT_FOUND(
+            "REFRESH_TOKEN_NOT_FOUND",
+            "Refresh token not found",
+            ErrorCategory.NOT_FOUND
+    );
+
 
     private final String code, message;
     private final ErrorCategory category;
