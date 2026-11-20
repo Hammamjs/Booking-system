@@ -1,4 +1,4 @@
-package com.app.booking.modules.payments.api.enums;
+package com.app.booking.modules.payments.domain.enums;
 
 public enum PaymentGateway {
 
