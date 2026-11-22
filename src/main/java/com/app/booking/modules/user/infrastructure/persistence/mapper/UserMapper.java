@@ -16,7 +16,7 @@ public class UserMapper {
         user.setEmailVerifiedAt(entity.getEmailVerifiedAt());
         user.setEmailVerified(entity.isEmailVerified());
         user.setCreatedAt(entity.getCreatedAt());
-        user.setEmailVerified();
+        user.setEmailVerified(entity.isEmailVerified());
         user.setEmailVerifiedAt(entity.getEmailVerifiedAt());
         user.setUpdatedAt(entity.getUpdatedAt());
 
