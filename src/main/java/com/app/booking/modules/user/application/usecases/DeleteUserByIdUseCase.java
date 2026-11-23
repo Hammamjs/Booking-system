@@ -7,7 +7,6 @@ import com.app.booking.modules.user.domain.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.UUID;
 
 @Component
@@ -26,13 +25,7 @@ public class DeleteUserByIdUseCase implements UseCase<UUID, Void> {
                 .findById(id)
                 .orElseThrow(UserNotFoundException::new);
 
-        if (existingUser.isDeleted()) {
-            return null;
-        }
-
-
-        existingUser.setDeleted(true);
-        existingUser.setDeletedAt(Instant.now());
+        existingUser.delete();
 
         this.repo.save(existingUser);
 

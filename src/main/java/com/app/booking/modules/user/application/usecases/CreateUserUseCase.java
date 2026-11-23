@@ -6,6 +6,8 @@ import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.api.exception.EmailAlreadyExistException;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.repository.UserRepository;
+import com.app.booking.modules.user.domain.valueObjects.Email;
+import com.app.booking.modules.user.domain.valueObjects.Username;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -26,10 +28,7 @@ public class CreateUserUseCase implements UseCase<CreateUserCommand, UserResult>
             throw new EmailAlreadyExistException();
         }
 
-        User newUser = new User();
-        newUser.setUsername(command.username());
-        newUser.setRole(command.role());
-        newUser.setEmail(command.email());
+        User newUser = User.create(new Username(command.username()), new Email(command.email()), command.role());
 
         User savedUser = this.repo.save(newUser);
 

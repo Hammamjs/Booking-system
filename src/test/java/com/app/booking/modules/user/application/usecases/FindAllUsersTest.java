@@ -9,6 +9,8 @@ import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.model.UserSearchCriteria;
 import com.app.booking.modules.user.domain.model.UserSearchQuery;
 import com.app.booking.modules.user.domain.repository.UserRepository;
+import com.app.booking.modules.user.domain.valueObjects.Email;
+import com.app.booking.modules.user.domain.valueObjects.Username;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -16,7 +18,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
@@ -32,21 +33,10 @@ public class FindAllUsersTest {
 
     @Test
     void shouldReturnAllUsers() {
-        User user1 = new User();
-        User user2 = new User();
+        User user1 = User.create(new Username("user1"), new Email("user1@gmail.com"), Role.USER);
 
-        UUID id1 = UUID.randomUUID();
-        UUID id2 = UUID.randomUUID();
+        User user2 = User.create(new Username("user2"), new Email("user2@gmail.com"), Role.ADMIN);
 
-        user1.setId(id1);
-        user1.setEmail("user1@gmail.com");
-        user1.setUsername("user1");
-        user1.setRole(Role.USER);
-
-        user2.setId(id2);
-        user2.setEmail("user2@gmail.com");
-        user2.setUsername("user2");
-        user2.setRole(Role.ADMIN);
 
         var criteria = new UserSearchCriteria(null, false);
 
@@ -71,11 +61,11 @@ public class FindAllUsersTest {
         assertNotNull(results);
         assertEquals(2, results.content().size());
 
-        assertEquals(id1, results.content().getFirst().id());
-        assertEquals("user1", results.content().getFirst().username());
+        assertEquals(user1.getId().value(), results.content().getFirst().id());
+        assertEquals(user1.getUsername().value(), results.content().getFirst().username());
 
-        assertEquals(id2, results.content().getLast().id());
-        assertEquals("user2", results.content().getLast().username());
+        assertEquals(user2.getId().value(), results.content().getLast().id());
+        assertEquals(user2.getUsername().value(), results.content().getLast().username());
 
         assertEquals(2, results.totalElements());
         assertEquals(1, results.totalPages());

@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
 import java.util.UUID;
 
 @Component
@@ -49,9 +48,7 @@ public class UserApiImpl implements UserApi {
     @Transactional
     public void setVerified(UUID userId) {
         User user = repository.findById(userId).orElseThrow(UserNotFoundException::new);
-        user.setEmailVerified();
-        user.setEmailVerifiedAt(new Date());
-
+        user.verifyEmail();
         repository.save(user);
     }
 }
