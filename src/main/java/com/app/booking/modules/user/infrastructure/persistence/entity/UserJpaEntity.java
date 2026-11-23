@@ -8,23 +8,26 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
-import java.util.Date;
 import java.util.UUID;
 
 @Entity
 @Getter
 @Setter
-@Table(name = "users")
+@Table(name = "users", uniqueConstraints = {
+        @UniqueConstraint(
+                name = "uk_users_email",
+                columnNames = "email"
+        ),
+})
 public class UserJpaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(nullable = false, length = 100)
     private String username;
 
-    @Column(unique = true, nullable = false, length = 255)
+    @Column(nullable = false, length = 255)
     private String email;
 
     @Column(nullable = false, length = 32)
@@ -34,21 +37,23 @@ public class UserJpaEntity {
     @Column(nullable = false)
     private boolean isDeleted = false;
 
-    @Column(name = "is_email_verified")
+    @Column(name = "is_email_verified", nullable = false)
     private boolean isEmailVerified = false;
 
     @Column(nullable = true)
-    private Date emailVerifiedAt;
+    private Instant emailVerifiedAt;
 
     @Column()
     private Instant deletedAt;
 
     @CreationTimestamp()
     @Column(nullable = false, updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
 
     @UpdateTimestamp
-    private Date updatedAt;
+    @Column(nullable = false, length = 30)
+    private Instant updatedAt;
+
 
     public UserJpaEntity() {
     }

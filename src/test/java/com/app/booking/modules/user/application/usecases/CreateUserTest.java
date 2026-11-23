@@ -6,6 +6,9 @@ import com.app.booking.modules.user.api.exception.EmailAlreadyExistException;
 import com.app.booking.modules.user.domain.model.Role;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.repository.UserRepository;
+import com.app.booking.modules.user.domain.valueObjects.Email;
+import com.app.booking.modules.user.domain.valueObjects.UserId;
+import com.app.booking.modules.user.domain.valueObjects.Username;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -37,7 +40,7 @@ public class CreateUserTest {
 
         when(repo.save(any(User.class))).thenAnswer(invocation -> {
             User user = invocation.getArgument(0);
-            user.setId(id);
+            user.setId(new UserId(id));
             return user;
         });
 
@@ -63,7 +66,7 @@ public class CreateUserTest {
                 Role.USER
         );
 
-        User existingUser = new User();
+        User existingUser = User.create(new Username("test"), new Email("test@gmail.com"), Role.USER);
 
         when(repo.findByEmail(command.email())).thenReturn(Optional.of(existingUser));
 
@@ -90,8 +93,8 @@ public class CreateUserTest {
 
         User savedEntity = captor.getValue();
 
-        assertEquals("test", savedEntity.getUsername());
-        assertEquals("test@email.com", savedEntity.getEmail());
+        assertEquals("test", savedEntity.getUsername().value());
+        assertEquals("test@email.com", savedEntity.getEmail().value());
         assertEquals(Role.USER, savedEntity.getRole());
     }
 }

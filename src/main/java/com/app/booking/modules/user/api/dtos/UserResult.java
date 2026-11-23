@@ -14,6 +14,13 @@ public record UserResult(
         Boolean isDeleted
 ) {
     public static UserResult toResponse(User user) {
-        return new UserResult(user.getId(), user.getUsername(), user.getEmail(), user.getRole(), user.getEmailVerified(), user.isDeleted());
+        return new UserResult(
+                user.getId().value(),
+                user.getUsername().value(),
+                user.getEmail().value(),
+                user.getRole(),
+                user.getEmailVerified(),
+                user.isDeleted()
+        );
     }
 }

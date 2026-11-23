@@ -5,6 +5,8 @@ import com.app.booking.modules.user.api.exception.UserNotFoundException;
 import com.app.booking.modules.user.domain.model.Role;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.repository.UserRepository;
+import com.app.booking.modules.user.domain.valueObjects.Email;
+import com.app.booking.modules.user.domain.valueObjects.Username;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -12,7 +14,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -29,14 +30,8 @@ public class FindUserByEmailTest {
 
     @Test
     void shouldReturnUserWhenEmailExists() {
-        UUID id = UUID.randomUUID();
 
-        User user = new User();
-
-        user.setId(id);
-        user.setUsername("test");
-        user.setRole(Role.USER);
-        user.setEmail("test@email.com");
+        User user = User.create(new Username("test"), new Email("test@gmail.com"), Role.USER);
 
         when(repo.findByEmail("test@email.com")).thenReturn(
                 Optional.of(user)
@@ -44,9 +39,9 @@ public class FindUserByEmailTest {
 
         UserResult result = useCase.execute("test@email.com");
 
-        assertEquals(id, result.id());
-        assertEquals("test", result.username());
-        assertEquals("test@email.com", result.email());
+        assertEquals(user.getId().value(), result.id());
+        assertEquals(user.getUsername().value(), result.username());
+        assertEquals(user.getEmail().value(), result.email());
         assertEquals(Role.USER, result.role());
 
         verify(repo).findByEmail("test@email.com");

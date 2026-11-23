@@ -35,8 +35,7 @@ class DeleteUserByIdTest {
         assertDoesNotThrow(() -> useCase.execute(id));
 
         verify(repo).findById(id);
-        verify(user).setDeleted(true);
-        verify(user).setDeletedAt(any());
+        verify(user).delete();
 
         verify(repo, never()).deleteById(any());
     }
