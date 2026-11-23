@@ -17,6 +17,26 @@ public enum AuthenticationError implements ErrorCode {
             ErrorCategory.UNAUTHORIZED
     ),
 
+
+    REQUIRED_CREDENTIAL_ID(
+            "REQUIRED_CREDENTIAL_ID",
+            "Credential id cannot be null",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
+    EMPTY_PASSWORD_HASH(
+            "EMPTY_PASSWORD_HASH",
+            "Password hash cannot be emtpy",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
+    PASSWORD_CHANGED_TOO_SOON(
+            "PASSWORD_CHANGED_TOO_SOON",
+            "Password updated in few minutes please wait 10min",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
+
     INVALID_LINK_ACTIVATION(
             "INVALID_LINK_ACTIVATION",
             "Invalid activation link",

@@ -5,10 +5,22 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity(name = "credentials")
+@Table(
+        name = "credentials",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_credentials_user_id",
+                        columnNames = "user_id"
+                )
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,7 +28,6 @@ import java.util.UUID;
 public class CredentialJpaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(unique = true, nullable = false, name = "user_id")
@@ -24,4 +35,14 @@ public class CredentialJpaEntity {
 
     @Column(length = 225, nullable = false, name = "password_hash")
     private String passwordHash;
+
+    @CreationTimestamp
+    @Column(nullable = false)
+    private Instant createdAt;
+
+    @UpdateTimestamp
+    private Instant updatedAt;
+
+    private Instant passwordChangedAt;
+
 }
