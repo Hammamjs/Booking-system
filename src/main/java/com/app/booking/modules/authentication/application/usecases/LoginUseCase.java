@@ -52,7 +52,7 @@ public class LoginUseCase implements UseCase<LoginCommand, LoginResult> {
             throw new InvalidCredentialsException();
         }
 
-        boolean isMatch = passwordEncoder.matches(command.password(), credential.get().getPasswordHash());
+        boolean isMatch = passwordEncoder.matches(command.password(), credential.get().getPasswordHash().value());
 
         if (!isMatch) {
             throw new InvalidCredentialsException();

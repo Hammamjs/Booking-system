@@ -9,6 +9,7 @@ import com.app.booking.modules.authentication.application.port.out.TokenHasher;
 import com.app.booking.modules.authentication.domain.model.Credential;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
 import com.app.booking.modules.authentication.domain.repository.RefreshTokenRepository;
+import com.app.booking.modules.authentication.domain.valueObject.PasswordHash;
 import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.api.exception.EmailNotVerifiedException;
@@ -20,6 +21,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -51,26 +55,29 @@ public class LoginUseCaseTest {
     @Mock
     private UserApi api;
 
+    private Clock clock = Clock.fixed(
+            Instant.parse("2026-11-23T10:00:00Z"),
+            ZoneOffset.UTC
+    );
+
     @InjectMocks
     private LoginUseCase useCase;
 
     @Test
-    void shouldReturnMessageWhenRegistrationSuccessfully() {
+    void shouldLoginSuccessfully() {
         var command = new LoginCommand("test@email.com", "pass12345");
 
         UUID id = UUID.randomUUID();
 
         var user = new UserResult(id, "test", "test@gmail.com", Role.USER, true, false);
 
-        var credential = new Credential();
-
-        credential.setPasswordHash("hashed-password");
+        var credential = Credential.create(id, new PasswordHash("hashed-password"), clock);
 
         when(api.findByEmail(command.email())).thenReturn(user);
 
         when(credentialRepository.findByUserId(user.id())).thenReturn(Optional.of(credential));
 
-        when(passwordEncoder.matches("pass12345", "hashed-password")).thenReturn(true);
+        when(passwordEncoder.matches("pass12345", credential.getPasswordHash().value())).thenReturn(true);
 
         when(token.generateAccessToken(user.id())).thenReturn("access-token");
 

@@ -12,15 +12,18 @@ import com.app.booking.modules.user.api.command.CreateUserCommand;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.api.exception.EmailAlreadyExistException;
 import com.app.booking.modules.user.domain.model.Role;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,6 +32,11 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class RegistrationUseCaseTest {
+
+    private final Clock clock = Clock.fixed(
+            Instant.parse("2026-11-23T10:00:00Z"),
+            ZoneOffset.UTC
+    );
 
     @Mock
     private TokenHasher tokenHasher;
@@ -42,12 +50,24 @@ public class RegistrationUseCaseTest {
     private PasswordEncoder passwordEncoder;
     @Mock
     private CredentialRepository repository;
-
     @Mock
     private ApplicationEventPublisher eventPublisher;
 
-    @InjectMocks
     private RegistrationUseCase useCase;
+
+    @BeforeEach
+    void setup() {
+        useCase = new RegistrationUseCase(
+                userApi,
+                passwordEncoder,
+                repository,
+                tokenHasher,
+                tokenGenerator,
+                activationTokenStore,
+                clock,
+                eventPublisher
+        );
+    }
 
     @Test
     void shouldThrowWhenEmailAlreadyExists() {
@@ -91,7 +111,7 @@ public class RegistrationUseCaseTest {
         Credential savedCredential = credentialCaptor.getValue();
 
         assertEquals(userId, savedCredential.getUserId());
-        assertEquals(passwordHash, savedCredential.getPasswordHash());
+        assertEquals(passwordHash, savedCredential.getPasswordHash().value());
 
         verify(activationTokenStore).save(tokenHash, userId);
 
@@ -133,7 +153,7 @@ public class RegistrationUseCaseTest {
 
     @Test
     void shouldPublishRegistrationCompleteEvent() {
-        
+
         var command = new RegistrationCommand(
                 "test@gmail.com",
                 "test",

@@ -8,6 +8,7 @@ import com.app.booking.modules.authentication.application.port.out.ActivationTok
 import com.app.booking.modules.authentication.application.port.out.TokenHasher;
 import com.app.booking.modules.authentication.domain.model.Credential;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
+import com.app.booking.modules.authentication.domain.valueObject.PasswordHash;
 import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.command.CreateUserCommand;
 import com.app.booking.modules.user.api.exception.EmailAlreadyExistException;
@@ -16,6 +17,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+
+import java.time.Clock;
 
 @Component
 @RequiredArgsConstructor
@@ -29,8 +32,10 @@ public class RegistrationUseCase implements UseCase<RegistrationCommand, String>
     private final ActivationTokenGenerator tokenGenerator;
     private final ActivationTokenStore activationTokenStore;
 
+    private final Clock clock;
     // publisher
     private final ApplicationEventPublisher eventPublisher;
+    
 
     @Override
     public String execute(RegistrationCommand command) {
@@ -52,7 +57,7 @@ public class RegistrationUseCase implements UseCase<RegistrationCommand, String>
 
         String passwordHash = passwordEncoder.encode(command.passwordHash());
 
-        Credential credential = new Credential(user.id(), passwordHash);
+        Credential credential = Credential.create(user.id(), new PasswordHash(passwordHash), clock);
 
         repository.save(credential);
 
@@ -70,7 +75,6 @@ public class RegistrationUseCase implements UseCase<RegistrationCommand, String>
         eventPublisher.publishEvent(
                 new RegistrationCompleteEvent(user.id(), user.email(), user.username(), rawToken, command.baseUrl())
         );
-
 
         return "Check inbox to activate the account";
     }
