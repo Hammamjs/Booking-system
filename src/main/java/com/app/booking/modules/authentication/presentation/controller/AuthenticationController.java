@@ -47,7 +47,7 @@ public class AuthenticationController {
     public ApiResponse<String> activate(@RequestParam("token") String token) {
         var message = authenticationFacade.activate(token);
 
-        return ApiResponse.success(null, message);
+        return ApiResponse.success(message, null);
     }
 
     private void setCookie(HttpServletResponse response, String token) {

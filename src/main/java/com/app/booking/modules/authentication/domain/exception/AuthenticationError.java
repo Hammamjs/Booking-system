@@ -36,10 +36,40 @@ public enum AuthenticationError implements ErrorCode {
             ErrorCategory.UNAUTHORIZED
     ),
 
+    EMPTY_TOKEN_HASH(
+            "EMPTY_TOKEN_HASH",
+            "Token hash cannot be empty",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
+    NULL_REFRESH_TOKEN_ID(
+            "NULL_REFRESH_TOKEN_ID",
+            "Refresh id cannot be null",
+            ErrorCategory.UNAUTHORIZED
+    ),
+
 
     INVALID_LINK_ACTIVATION(
             "INVALID_LINK_ACTIVATION",
             "Invalid activation link",
+            ErrorCategory.VALIDATION
+    ),
+
+    TOKEN_REVOKED(
+            "TOKEN_REVOKED",
+            "Token has been revoked",
+            ErrorCategory.VALIDATION
+    ),
+    TOKEN_EXPIRED(
+            "TOKEN_EXPIRED",
+            "Token has been expired",
+            ErrorCategory.VALIDATION
+    ),
+
+
+    TOKEN_ALREADY_REVOKED(
+            "TOKEN_ALREADY_REVOKED",
+            "Token already revoked",
             ErrorCategory.VALIDATION
     ),
 

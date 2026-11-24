@@ -14,9 +14,9 @@ import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.api.exception.EmailNotVerifiedException;
 import com.app.booking.modules.user.domain.model.Role;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -60,8 +60,13 @@ public class LoginUseCaseTest {
             ZoneOffset.UTC
     );
 
-    @InjectMocks
+
     private LoginUseCase useCase;
+
+    @BeforeEach
+    void setup() {
+        useCase = new LoginUseCase(api, credentialRepository, refreshTokenRepository, refreshTokenGenerator, hasher, token, passwordEncoder, clock);
+    }
 
     @Test
     void shouldLoginSuccessfully() {
@@ -94,7 +99,7 @@ public class LoginUseCaseTest {
 
         verify(refreshTokenRepository).save(argThat(savedToken ->
                 savedToken.getUserId().equals(user.id())
-                        && savedToken.getTokenHash().equals("hashed-refresh-token")
+                        && savedToken.getTokenHash().value().equals("hashed-refresh-token")
                         && savedToken.getExpiresAt() != null
         ));
     }
