@@ -19,18 +19,19 @@ import java.util.UUID;
 )
 public class RefreshTokenJpaEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    UUID id;
+    private UUID id;
 
     @Column(nullable = false)
-    UUID userId;
+    private UUID userId;
+
+    private String tokenHash;
 
     @Column(nullable = false)
-    Instant expiresAt;
+    private Instant expiresAt;
 
-    Instant revokedAt;
+    private Instant revokedAt;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
-    Instant createdAt;
+    private Instant createdAt;
 }

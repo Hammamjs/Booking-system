@@ -10,6 +10,7 @@ import com.app.booking.modules.authentication.domain.exception.InvalidCredential
 import com.app.booking.modules.authentication.domain.model.RefreshToken;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
 import com.app.booking.modules.authentication.domain.repository.RefreshTokenRepository;
+import com.app.booking.modules.authentication.domain.valueObject.TokenHash;
 import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.exception.EmailNotVerifiedException;
 import com.app.booking.modules.user.api.exception.UserNotFoundException;
@@ -17,8 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.time.Duration;
-import java.time.Instant;
+import java.time.Clock;
 
 @RequiredArgsConstructor
 @Component
@@ -32,6 +32,7 @@ public class LoginUseCase implements UseCase<LoginCommand, LoginResult> {
     private final TokenHasher hasher;
     private final JwtToken token;
     private final PasswordEncoder passwordEncoder;
+    private final Clock clock;
 
 
     @Override
@@ -64,14 +65,14 @@ public class LoginUseCase implements UseCase<LoginCommand, LoginResult> {
         // saved to the db
         var rawRefreshToken = refreshTokenGenerator.generate();
         var tokenHash = hasher.hash(rawRefreshToken);
-        var refreshToken = new RefreshToken();
 
-        Instant now = Instant.now();
-        Instant expiresAt = now.plus(Duration.ofDays(7));
 
-        refreshToken.setUserId(user.id());
-        refreshToken.setTokenHash(tokenHash);
-        refreshToken.setExpiresAt(expiresAt);
+        var refreshToken = RefreshToken.create(
+                user.id(),
+                new TokenHash(tokenHash),
+                clock
+        );
+        
 
         // save refresh token
         refreshTokenRepo.save(refreshToken);
