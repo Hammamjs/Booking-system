@@ -3,8 +3,8 @@ package com.app.booking.modules.authentication.application.usecases;
 import com.app.booking.modules.authentication.application.command.RegistrationCommand;
 import com.app.booking.modules.authentication.application.events.RegistrationCompleteEvent;
 import com.app.booking.modules.authentication.application.port.out.ActivationTokenGenerator;
-import com.app.booking.modules.authentication.application.port.out.ActivationTokenStore;
 import com.app.booking.modules.authentication.application.port.out.TokenHasher;
+import com.app.booking.modules.authentication.application.port.out.TokenStore;
 import com.app.booking.modules.authentication.domain.model.Credential;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
 import com.app.booking.modules.user.api.UserApi;
@@ -22,6 +22,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.UUID;
@@ -43,7 +44,7 @@ public class RegistrationUseCaseTest {
     @Mock
     private ActivationTokenGenerator tokenGenerator;
     @Mock
-    private ActivationTokenStore activationTokenStore;
+    private TokenStore tokenStore;
     @Mock
     private UserApi userApi;
     @Mock
@@ -63,7 +64,7 @@ public class RegistrationUseCaseTest {
                 repository,
                 tokenHasher,
                 tokenGenerator,
-                activationTokenStore,
+                tokenStore,
                 clock,
                 eventPublisher
         );
@@ -78,7 +79,7 @@ public class RegistrationUseCaseTest {
         assertThrows(EmailAlreadyExistException.class, () -> useCase.execute(command));
 
         verify(userApi, never()).createUser(any());
-        verifyNoInteractions(passwordEncoder, repository, tokenGenerator, tokenHasher, activationTokenStore, eventPublisher);
+        verifyNoInteractions(passwordEncoder, repository, tokenGenerator, tokenHasher, tokenStore, eventPublisher);
     }
 
     @Test
@@ -87,7 +88,7 @@ public class RegistrationUseCaseTest {
 
         UUID userId = UUID.randomUUID();
 
-        var user = new UserResult(userId, "test", "test@gmail.com", Role.USER, true, false);
+        var user = new UserResult(userId, "test", "test@gmail.com", Role.USER, true, false, Instant.now());
 
         String rawToken = "activation-token";
         String tokenHash = "token-hash";
@@ -113,7 +114,7 @@ public class RegistrationUseCaseTest {
         assertEquals(userId, savedCredential.getUserId());
         assertEquals(passwordHash, savedCredential.getPasswordHash().value());
 
-        verify(activationTokenStore).save(tokenHash, userId);
+        verify(tokenStore).saveByTokenHash(tokenHash, userId, Duration.ofHours(24));
 
         verify(eventPublisher).publishEvent(any(RegistrationCompleteEvent.class));
 
@@ -136,7 +137,8 @@ public class RegistrationUseCaseTest {
                 "test@gmail.com",
                 Role.USER,
                 false,
-                false
+                false,
+                Instant.now()
         );
 
         when(userApi.existsByEmail(anyString())).thenReturn(false);
@@ -148,7 +150,7 @@ public class RegistrationUseCaseTest {
         useCase.execute(command);
 
         verify(tokenHasher).hash("raw-token");
-        verify(activationTokenStore).save("hashed-token", userId);
+        verify(tokenStore).saveByTokenHash("hashed-token", userId, Duration.ofHours(24));
     }
 
     @Test
@@ -169,7 +171,8 @@ public class RegistrationUseCaseTest {
                 "test@gmail.com",
                 Role.USER,
                 false,
-                false
+                false,
+                Instant.now()
         );
 
         when(userApi.existsByEmail(anyString())).thenReturn(false);

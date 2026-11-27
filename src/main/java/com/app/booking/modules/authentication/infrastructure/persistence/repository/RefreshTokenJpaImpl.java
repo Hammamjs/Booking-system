@@ -1,14 +1,11 @@
 package com.app.booking.modules.authentication.infrastructure.persistence.repository;
 
-import com.app.booking.modules.authentication.domain.exception.RefreshTokenNotFoundException;
 import com.app.booking.modules.authentication.domain.model.RefreshToken;
 import com.app.booking.modules.authentication.domain.repository.RefreshTokenRepository;
 import com.app.booking.modules.authentication.infrastructure.persistence.mapper.RefreshTokenMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -22,8 +19,8 @@ public class RefreshTokenJpaImpl implements RefreshTokenRepository {
     private final RefreshTokenMapper mapper;
 
     @Override
-    public Optional<RefreshToken> findById(UUID id) {
-        return repository.findById(id).map(mapper::toDomain);
+    public Optional<RefreshToken> findByTokenHash(String tokenHash) {
+        return repository.findByTokenHash(tokenHash).map(mapper::toDomain);
     }
 
     @Override
@@ -38,13 +35,7 @@ public class RefreshTokenJpaImpl implements RefreshTokenRepository {
     }
 
     @Override
-    @Transactional
-    public void revoked(UUID id) {
-        var entity = repository.findById(id).orElseThrow(RefreshTokenNotFoundException::new);
-
-        if (entity.getRevokedAt() == null) {
-            entity.setRevokedAt(Instant.now());
-        }
-
+    public Optional<RefreshToken> findByTokenHashForUpdate(String tokenHash) {
+        return repository.findByTokenHashForUpdate(tokenHash).map(mapper::toDomain);
     }
 }

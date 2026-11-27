@@ -1,7 +1,7 @@
 package com.app.booking.modules.notification.infrastructure.email.provider;
 
+import com.app.booking.modules.notification.api.model.Email;
 import com.app.booking.modules.notification.application.port.out.EmailProvider;
-import com.app.booking.modules.notification.domain.model.Email;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.mail.javamail.JavaMailSender;

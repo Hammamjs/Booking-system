@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Your Verification Code</title>
+</head>
+
+<body style="
+margin: 0;
+padding: 0;
+background-color: #f4f6f9;
+font-family: Arial, Helvetica, sans-serif;
+">
+
+<table cellpadding="0" cellspacing="0"
+       style="background-color: #f4f6f9; padding: 40px 10px;"
+       width="100%">
+    <tr>
+        <td align="center">
+
+            <table cellpadding="0" cellspacing="0"
+                   style="
+               max-width: 600px;
+               background-color: #ffffff;
+               border-radius: 10px;
+               overflow: hidden;
+               "
+                   width="600">
+
+                <!-- Header -->
+                <tr>
+                    <td align="center"
+                        style="background-color: #2563eb; padding: 30px;">
+                        <h1 style="color: #ffffff; margin: 0;">
+                            Verification Code
+                        </h1>
+                    </td>
+                </tr>
+
+                <!-- Content -->
+                <tr>
+                    <td style="padding: 40px 35px; color: #333333;">
+
+                        <h2 style="font-size: 22px;">
+                            Hello <span th:text="${userName}">User</span>,
+                        </h2>
+
+                        <p style="font-size: 15px; line-height: 1.7;">
+                            We received a request to verify your account.
+                            Please use the verification code below to continue.
+                        </p>
+
+                        <!-- OTP Code -->
+                        <table align="center" cellpadding="0"
+                               cellspacing="0" style="margin: 30px auto;">
+                            <tr>
+                                <td align="center"
+                                    style="
+                                background-color: #eff6ff;
+                                border: 2px dashed #2563eb;
+                                border-radius: 8px;
+                                padding: 20px 35px;
+                                ">
+
+                                <span style="
+                                      color: #2563eb;
+                                      font-size: 36px;
+                                      font-weight: bold;
+                                      letter-spacing: 10px;
+                                      font-family: monospace;
+                                      "
+                                      th:text="${verificationCode}">
+                                    123456
+                                </span>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="font-size: 15px; line-height: 1.7; text-align: center;">
+                            Enter this code in the verification screen.
+                        </p>
+
+                        <!-- Expiration -->
+                        <p style="
+                        font-size: 14px;
+                        line-height: 1.6;
+                        color: #666666;
+                        text-align: center;
+                        ">
+                            This code expires in
+                            <strong th:text="${expirationMinutes}">10</strong>
+                            minutes.
+                        </p>
+
+                        <p style="font-size: 14px; color: #666666; line-height: 1.6;">
+                            If you didn't request this code, you can safely
+                            ignore this email. Never share this code with anyone.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td align="center"
+                        style="
+                    background-color: #f8fafc;
+                    padding: 20px;
+                    color: #888888;
+                    font-size: 12px;
+                    ">
+                        <p>&copy; 2026 Your Company. All rights reserved.</p>
+                        <p>This is an automated email. Please do not reply.</p>
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+
+</table>
+
+</body>
+</html>

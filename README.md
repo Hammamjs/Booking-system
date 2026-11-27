@@ -313,7 +313,7 @@ The authentication module handles account registration, email verification, logi
 * `RefreshTokenGeneratorImpl`: Generates refresh tokens.
 * `ActivationTokenGeneratorImpl`: Generates activation tokens.
 * `TokenHasherImpl`: Hashes tokens before storage.
-* `ActivationTokenStoreImpl`: Stores activation tokens using Redis.
+* `RedisTokenStoreImpl`: Stores activation tokens using Redis.
 * `PasswordEncoderConfiguration`: Configures password encoding.
 
 ### 5.3 Notification Module

@@ -2,18 +2,20 @@ package com.app.booking.modules.authentication.presentation.controller;
 
 import com.app.booking.core.infrastructure.web.ApiRoutes;
 import com.app.booking.core.infrastructure.web.response.ApiResponse;
-import com.app.booking.modules.authentication.application.command.LoginCommand;
-import com.app.booking.modules.authentication.application.command.RegistrationCommand;
+import com.app.booking.modules.authentication.application.command.LogoutCommand;
+import com.app.booking.modules.authentication.application.command.RefreshTokenCommand;
 import com.app.booking.modules.authentication.application.facade.AuthenticationFacade;
-import com.app.booking.modules.authentication.presentation.dto.LoginRequest;
-import com.app.booking.modules.authentication.presentation.dto.LoginResponse;
-import com.app.booking.modules.authentication.presentation.dto.RegistrationRequest;
+import com.app.booking.modules.authentication.infrastructure.security.CurrentUser;
+import com.app.booking.modules.authentication.presentation.dto.*;
+import com.app.booking.modules.authentication.presentation.mapper.AuthenticationMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -25,29 +27,113 @@ import java.time.Duration;
 public class AuthenticationController {
 
     private final AuthenticationFacade authenticationFacade;
+    private final AuthenticationMapper mapper;
+    private final CurrentUser currentUser;
 
     @PostMapping("/registration")
-    public ApiResponse<String> registration(@Valid @RequestBody RegistrationRequest dto, HttpServletRequest request) {
-        String baseUrl = generateBaseUrl(request);
+    public ResponseEntity<ApiResponse<String>> registration(@Valid @RequestBody RegistrationRequest request, HttpServletRequest httpReq) {
+        String baseUrl = generateBaseUrl(httpReq);
 
-        var message = authenticationFacade.registration(new RegistrationCommand(dto.username(), dto.email(), dto.password(), baseUrl));
+        var message = authenticationFacade.registration(mapper.toRegistrationCommand(request, baseUrl));
 
 
-        return ApiResponse.success(message, null);
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                ApiResponse.success(message, null)
+        );
     }
 
     @PostMapping("/login")
-    public ApiResponse<LoginResponse> login(@Valid @RequestBody LoginRequest request, HttpServletResponse response) {
-        var result = authenticationFacade.login(new LoginCommand(request.email(), request.password()));
+    public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request, HttpServletResponse response) {
+        var result = authenticationFacade.login(mapper.toLoginCommand(request));
+
         setCookie(response, result.refreshToken());
-        return ApiResponse.success(new LoginResponse(result.accessToken(), result.user()));
+        return ResponseEntity.ok(
+                ApiResponse.success(new LoginResponse(result.accessToken(), result.user()))
+        );
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<ApiResponse<LoginResponse>> refresh(@CookieValue(value = "refresh_token", required = false) String refreshToken, HttpServletResponse httpRes) {
+        var result = authenticationFacade.refresh(new RefreshTokenCommand(refreshToken));
+        setCookie(httpRes, result.refreshToken());
+
+        return ResponseEntity.ok(
+                ApiResponse.success(new LoginResponse(result.accessToken(), result.user()))
+        );
+    }
+
+    @PatchMapping("/update-password")
+    public ResponseEntity<ApiResponse<String>> updatePassword(@Valid @RequestBody UpdatePasswordRequest request) {
+        var message = authenticationFacade.updatePassword(mapper.toUpdatePasswordCommand(request, currentUser.getId()));
+
+        return ResponseEntity.ok(
+                ApiResponse.success(message, null)
+        );
     }
 
     @GetMapping("/activate")
-    public ApiResponse<String> activate(@RequestParam("token") String token) {
+    public ResponseEntity<ApiResponse<String>> activate(@RequestParam("token") String token) {
         var message = authenticationFacade.activate(token);
 
-        return ApiResponse.success(message, null);
+        return ResponseEntity.ok(
+                ApiResponse.success(message, null)
+        );
+    }
+
+    @PostMapping("/verify-reset-code")
+    public ResponseEntity<ApiResponse<String>> verifyResetCode(@RequestBody VerifyResetCodeRequest request) {
+        return ResponseEntity.ok(
+                ApiResponse.success(null, authenticationFacade.verifyResetCode(
+                        mapper.toVerifyCodeCommand(request)
+                ))
+        );
+    }
+
+    @PatchMapping("/reset-password")
+    public ResponseEntity<ApiResponse<String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        String message = authenticationFacade.resetPassword(mapper.toResetPasswordCommand(request));
+
+        return ResponseEntity.ok(
+                ApiResponse.success(message, null)
+        );
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<ApiResponse<String>> logout(
+            @CookieValue(value = "refresh_token", required = false)
+            String refreshToken,
+            HttpServletResponse response
+    ) {
+
+
+        authenticationFacade.logout(new LogoutCommand(refreshToken));
+        clearRefreshTokenCookie(response);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(null, "Logout successfully")
+        );
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<ApiResponse<String>> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+
+        authenticationFacade.forgotPassword(request.email());
+
+        return ResponseEntity.ok(
+                ApiResponse.success(null, "If an account exists, you will receive a password reset email.")
+        );
+    }
+
+    private void clearRefreshTokenCookie(HttpServletResponse response) {
+        ResponseCookie cookie = ResponseCookie.from("refresh_token", "")
+                .httpOnly(true)
+                .secure(true)
+                .sameSite("strict")
+                .path("/")
+                .maxAge(Duration.ZERO)
+                .build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
 
     private void setCookie(HttpServletResponse response, String token) {
@@ -70,4 +156,6 @@ public class AuthenticationController {
                 .build()
                 .toUriString();
     }
+
+
 }
