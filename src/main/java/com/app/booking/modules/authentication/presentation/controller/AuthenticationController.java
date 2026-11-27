@@ -52,6 +52,30 @@ public class AuthenticationController {
         );
     }
 
+
+    @PostMapping("/login/mobile")
+    public ResponseEntity<ApiResponse<MobileLoginResponse>> loginOnMobile(@Valid @RequestBody LoginRequest request) {
+        var result = authenticationFacade.login(mapper.toLoginCommand(request));
+
+        return ResponseEntity.ok(
+                ApiResponse.success(new MobileLoginResponse(
+                        result.accessToken(),
+                        result.refreshToken(),
+                        result.user()
+                ))
+        );
+    }
+
+
+    @PostMapping("/refresh/mobile")
+    public ResponseEntity<ApiResponse<MobileLoginResponse>> mobileRefresh(@Valid @RequestBody RefreshTokenRequest request) {
+        var result = authenticationFacade.refresh(new RefreshTokenCommand(request.refreshToken()));
+
+        return ResponseEntity.ok(
+                ApiResponse.success(new MobileLoginResponse(result.accessToken(), result.refreshToken(), result.user()))
+        );
+    }
+
     @PostMapping("/refresh")
     public ResponseEntity<ApiResponse<LoginResponse>> refresh(@CookieValue(value = "refresh_token", required = false) String refreshToken, HttpServletResponse httpRes) {
         var result = authenticationFacade.refresh(new RefreshTokenCommand(refreshToken));
