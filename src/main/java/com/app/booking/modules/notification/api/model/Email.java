@@ -1,4 +1,4 @@
-package com.app.booking.modules.notification.domain.model;
+package com.app.booking.modules.notification.api.model;
 
 import java.util.List;
 
