@@ -7,11 +7,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface RefreshTokenRepository {
-    Optional<RefreshToken> findById(UUID id);
+    Optional<RefreshToken> findByTokenHash(String tokenHash);
+
+    Optional<RefreshToken> findByTokenHashForUpdate(String tokenHash);
 
     List<RefreshToken> findByUserId(UUID userId);
 
     RefreshToken save(RefreshToken refreshToken);
-
-    void revoked(UUID id);
 }

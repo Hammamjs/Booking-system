@@ -1,4 +1,9 @@
 package com.app.booking.modules.authentication.application.events;
 
-public class ForgotPasswordEmailEvent {
+public record ForgotPasswordEmailEvent(
+        String email,
+        String username,
+        String code,
+        int expirationMinutes
+) {
 }
