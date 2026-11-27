@@ -74,7 +74,7 @@ public class LoginUseCaseTest {
 
         UUID id = UUID.randomUUID();
 
-        var user = new UserResult(id, "test", "test@gmail.com", Role.USER, true, false);
+        var user = new UserResult(id, "test", "test@gmail.com", Role.USER, true, false, Instant.now());
 
         var credential = Credential.create(id, new PasswordHash("hashed-password"), clock);
 
@@ -110,7 +110,7 @@ public class LoginUseCaseTest {
 
         UUID id = UUID.randomUUID();
 
-        var user = new UserResult(id, "test", "test@gmail.com", Role.USER, false, false);
+        var user = new UserResult(id, "test", "test@gmail.com", Role.USER, false, false, Instant.now());
 
         when(api.findByEmail(command.email())).thenReturn(user);
 
