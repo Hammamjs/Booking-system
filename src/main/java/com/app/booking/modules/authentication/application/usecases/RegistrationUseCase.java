@@ -4,8 +4,8 @@ import com.app.booking.core.application.usecase.UseCase;
 import com.app.booking.modules.authentication.application.command.RegistrationCommand;
 import com.app.booking.modules.authentication.application.events.RegistrationCompleteEvent;
 import com.app.booking.modules.authentication.application.port.out.ActivationTokenGenerator;
-import com.app.booking.modules.authentication.application.port.out.ActivationTokenStore;
 import com.app.booking.modules.authentication.application.port.out.TokenHasher;
+import com.app.booking.modules.authentication.application.port.out.TokenStore;
 import com.app.booking.modules.authentication.domain.model.Credential;
 import com.app.booking.modules.authentication.domain.repository.CredentialRepository;
 import com.app.booking.modules.authentication.domain.valueObject.PasswordHash;
@@ -19,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
+import java.time.Duration;
 
 @Component
 @RequiredArgsConstructor
@@ -30,12 +31,12 @@ public class RegistrationUseCase implements UseCase<RegistrationCommand, String>
     private final CredentialRepository repository;
     private final TokenHasher tokenHasher;
     private final ActivationTokenGenerator tokenGenerator;
-    private final ActivationTokenStore activationTokenStore;
+    private final TokenStore tokenStore;
 
     private final Clock clock;
     // publisher
     private final ApplicationEventPublisher eventPublisher;
-    
+
 
     @Override
     public String execute(RegistrationCommand command) {
@@ -68,7 +69,7 @@ public class RegistrationUseCase implements UseCase<RegistrationCommand, String>
         String hashKey = tokenHasher.hash(rawToken);
 
         // store it in Redis
-        activationTokenStore.save(hashKey, user.id());
+        tokenStore.saveByTokenHash(hashKey, user.id(), Duration.ofHours(24));
 
         // we need to send mail to user
         // Registration email publisher
