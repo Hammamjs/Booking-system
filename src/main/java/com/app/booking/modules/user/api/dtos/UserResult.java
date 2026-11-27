@@ -3,6 +3,7 @@ package com.app.booking.modules.user.api.dtos;
 import com.app.booking.modules.user.domain.model.Role;
 import com.app.booking.modules.user.domain.model.User;
 
+import java.time.Instant;
 import java.util.UUID;
 
 public record UserResult(
@@ -11,7 +12,8 @@ public record UserResult(
         String email,
         Role role,
         boolean isEmailVerified,
-        Boolean isDeleted
+        Boolean deleted,
+        Instant deletedAt
 ) {
     public static UserResult toResponse(User user) {
         return new UserResult(
@@ -20,7 +22,8 @@ public record UserResult(
                 user.getEmail().value(),
                 user.getRole(),
                 user.getEmailVerified(),
-                user.isDeleted()
+                user.deleted(),
+                user.getDeletedAt()
         );
     }
 }

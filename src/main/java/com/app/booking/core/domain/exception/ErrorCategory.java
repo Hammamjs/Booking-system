@@ -6,5 +6,6 @@ public enum ErrorCategory {
     VALIDATION,
     UNAUTHORIZED,
     FORBIDDEN,
+    BAD_REQUEST,
     INTERNAL
 }

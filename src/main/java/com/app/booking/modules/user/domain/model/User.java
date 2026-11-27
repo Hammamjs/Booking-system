@@ -151,7 +151,7 @@ public class User {
         return role;
     }
 
-    public boolean isDeleted() {
+    public boolean deleted() {
         return deleted;
     }
 
