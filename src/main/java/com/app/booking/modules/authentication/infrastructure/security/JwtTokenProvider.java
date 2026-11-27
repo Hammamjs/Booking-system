@@ -25,7 +25,10 @@ public class JwtTokenProvider implements JwtToken {
     private final String issuer;
 
     public JwtTokenProvider(JwtProperties properties) {
-        secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(properties.secret()));
+
+        String secret = properties.secret();
+        
+        secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
         expiration = properties.accessTokenExpiration();
         issuer = properties.issuer();
     }
