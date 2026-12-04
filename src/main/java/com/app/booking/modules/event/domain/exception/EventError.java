@@ -11,8 +11,8 @@ public enum EventError implements ErrorCode {
     NULL_PRICE("NULL_PRICE", "Price cannot be null", ErrorCategory.VALIDATION),
     NEGATIVE_VALUE("NEGATIVE_VALUE", "Price cannot be negative value", ErrorCategory.VALIDATION);
 
-    private String code, message;
-    private ErrorCategory errorCategory;
+    private final String code, message;
+    private final ErrorCategory errorCategory;
 
     EventError(String code, String message, ErrorCategory errorCategory) {
         this.code = code;
@@ -22,16 +22,16 @@ public enum EventError implements ErrorCode {
 
     @Override
     public String getCode() {
-        return "";
+        return code;
     }
 
     @Override
     public String getMessage() {
-        return "";
+        return message;
     }
 
     @Override
     public ErrorCategory getCategory() {
-        return null;
+        return errorCategory;
     }
 }
