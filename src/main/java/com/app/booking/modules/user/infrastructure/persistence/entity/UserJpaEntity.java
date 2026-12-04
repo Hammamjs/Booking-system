@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.infrastructure.persistence.entity;
 
-import com.app.booking.modules.user.domain.model.Role;
+import com.app.booking.modules.user.api.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

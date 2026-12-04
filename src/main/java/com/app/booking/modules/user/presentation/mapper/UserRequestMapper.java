@@ -37,5 +37,4 @@ public class UserRequestMapper {
         return new UserSearchQuery(criteria, pagination);
     }
 
-    ;
 }

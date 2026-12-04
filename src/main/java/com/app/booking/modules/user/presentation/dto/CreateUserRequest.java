@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.presentation.dto;
 
-import com.app.booking.modules.user.domain.model.Role;
+import com.app.booking.modules.user.api.enums.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

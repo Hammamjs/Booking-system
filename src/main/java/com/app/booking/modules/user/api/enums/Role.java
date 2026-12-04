@@ -1,4 +1,4 @@
-package com.app.booking.modules.user.domain.model;
+package com.app.booking.modules.user.api.enums;
 
 public enum Role {
     ADMIN,
