@@ -72,7 +72,7 @@ public class LoginUseCase implements UseCase<LoginCommand, LoginResult> {
                 new TokenHash(tokenHash),
                 clock
         );
-        
+
 
         // save refresh token
         refreshTokenRepo.save(refreshToken);

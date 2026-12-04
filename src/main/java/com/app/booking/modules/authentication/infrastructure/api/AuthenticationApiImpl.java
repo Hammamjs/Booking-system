@@ -1,4 +1,4 @@
-package com.app.booking.modules.provider.infrastructure.api;
+package com.app.booking.modules.authentication.infrastructure.api;
 
 import com.app.booking.modules.authentication.api.AuthenticationApi;
 import com.app.booking.modules.authentication.infrastructure.security.CurrentUser;

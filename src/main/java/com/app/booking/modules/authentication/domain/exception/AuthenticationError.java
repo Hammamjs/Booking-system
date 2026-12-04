@@ -111,7 +111,11 @@ public enum AuthenticationError implements ErrorCode {
             "RESET_CODE_INVALID_OR_EXPIRED",
             "Code invalid or expired",
             ErrorCategory.CONFLICT
-    );
+    ),
+
+    // authorization
+    FORBIDDEN("FORBIDDEN", "User not allowed to perform this action", ErrorCategory.FORBIDDEN);
+
 
     private final String code;
     private final String message;
