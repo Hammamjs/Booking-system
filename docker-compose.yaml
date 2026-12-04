@@ -22,6 +22,16 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+  garage:
+    image: dxflrs/garage:v2.5.0
+    container_name: garage-booking
+    ports:
+      - "3900:3900"
+      - "3902:3902"
+    volumes:
+      - garage_data:/var/lib/garage
+      - ./garage.toml:/etc/garage.toml:ro
+    restart: unless-stopped
   booking-app:
     build: .
     depends_on:
@@ -29,6 +39,8 @@ services:
         condition: service_started
       redis:
         condition: service_healthy
+      garage:
+        condition: service_started
     environment:
       HASH_STRENGTH: ${HASH_STRENGTH:-12}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/booking
@@ -43,8 +55,15 @@ services:
       # JWT
       JWT_SECRET: ${JWT_SECRET}
 
+      # Bucket
+      S3_ENDPOINT: http://garage:3900
+      S3_REGION: garage
+      S3_BUCKET: booking-files
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
     ports:
       - "8080:8080"
 
 volumes:
   var_data:
+  garage_data:
