@@ -4,7 +4,7 @@ import com.app.booking.core.domain.pagination.PaginationRequest;
 import com.app.booking.core.domain.pagination.PaginationResult;
 import com.app.booking.core.domain.pagination.SortDirection;
 import com.app.booking.modules.user.api.dtos.UserResult;
-import com.app.booking.modules.user.domain.model.Role;
+import com.app.booking.modules.user.api.enums.Role;
 import com.app.booking.modules.user.domain.model.User;
 import com.app.booking.modules.user.domain.model.UserSearchCriteria;
 import com.app.booking.modules.user.domain.model.UserSearchQuery;
