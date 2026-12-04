@@ -13,7 +13,7 @@ import com.app.booking.modules.authentication.domain.valueObject.PasswordHash;
 import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.dtos.UserResult;
 import com.app.booking.modules.user.api.exception.EmailNotVerifiedException;
-import com.app.booking.modules.user.domain.model.Role;
+import com.app.booking.modules.user.api.enums.Role;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
