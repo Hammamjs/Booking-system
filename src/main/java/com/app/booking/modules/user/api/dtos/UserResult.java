@@ -1,6 +1,6 @@
 package com.app.booking.modules.user.api.dtos;
 
-import com.app.booking.modules.user.domain.model.Role;
+import com.app.booking.modules.user.api.enums.Role;
 import com.app.booking.modules.user.domain.model.User;
 
 import java.time.Instant;

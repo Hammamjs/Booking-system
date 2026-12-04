@@ -1,5 +1,6 @@
 package com.app.booking.modules.user.domain.model;
 
+import com.app.booking.modules.user.api.enums.Role;
 import com.app.booking.modules.user.api.exception.EmailNotVerifiedException;
 import com.app.booking.modules.user.domain.exception.DeleteUserException;
 import com.app.booking.modules.user.domain.exception.EmailAlreadyVerifiedException;

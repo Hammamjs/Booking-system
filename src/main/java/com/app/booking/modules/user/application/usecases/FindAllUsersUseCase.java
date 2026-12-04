@@ -16,9 +16,9 @@ public class FindAllUsersUseCase implements UseCase<UserSearchQuery, PaginationR
     }
 
     @Override
-    public PaginationResult<UserResult> execute(UserSearchQuery input) {
+    public PaginationResult<UserResult> execute(UserSearchQuery command) {
 
-        var result = this.repo.findAll(input.criteria(), input.request());
+        var result = this.repo.findAll(command.criteria(), command.request());
 
         return new PaginationResult<>(
                 result.content().stream().map(UserResult::toResponse).toList(),

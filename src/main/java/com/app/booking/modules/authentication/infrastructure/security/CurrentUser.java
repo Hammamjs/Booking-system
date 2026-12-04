@@ -13,11 +13,11 @@ public class CurrentUser {
         if (
                 authentication == null ||
                         !authentication.isAuthenticated() ||
-                        !((authentication.getPrincipal()) instanceof String userId)
+                        !((authentication.getPrincipal()) instanceof UUID userId)
         ) {
-            throw new IllegalArgumentException("User is not authentication");
+            throw new IllegalArgumentException("User is not authenticated");
         }
 
-        return UUID.fromString(authentication.getName());
+        return userId;
     }
 }

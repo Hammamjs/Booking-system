@@ -46,7 +46,7 @@ public class ResetPasswordUseCase implements UseCase<ResetPasswordCommand, Strin
 
         // remove key
         tokenStore.deleteByUserId(user.id());
-        
+
         return "Password reset successfully";
     }
 }

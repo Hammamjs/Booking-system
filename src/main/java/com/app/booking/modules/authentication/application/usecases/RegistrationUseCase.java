@@ -11,8 +11,8 @@ import com.app.booking.modules.authentication.domain.repository.CredentialReposi
 import com.app.booking.modules.authentication.domain.valueObject.PasswordHash;
 import com.app.booking.modules.user.api.UserApi;
 import com.app.booking.modules.user.api.command.CreateUserCommand;
+import com.app.booking.modules.user.api.enums.Role;
 import com.app.booking.modules.user.api.exception.EmailAlreadyExistException;
-import com.app.booking.modules.user.domain.model.Role;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;

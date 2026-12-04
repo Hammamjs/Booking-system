@@ -1,42 +1,35 @@
-package com.app.booking.modules.user.infrastructure.persistence.mapper;
+package com.app.booking.core.infrastructure.persistence.mapper;
 
 import com.app.booking.core.domain.pagination.PaginationRequest;
 import com.app.booking.core.domain.pagination.PaginationResult;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public final class JpaPaginationMapper {
-    private static final Map<String, String> ALLOWED_SORT_FIELDS = Map.of(
-            "createdAt",
-            "createdAt",
-
-            "updatedAt",
-            "updatedAt",
-
-            "username",
-            "username",
-
-            "email",
-            "email"
-    );
-
 
     private JpaPaginationMapper() {
     }
 
-    public static Pageable toPageable(PaginationRequest request) {
-        String property = ALLOWED_SORT_FIELDS.get(request.sortBy());
+    public static Pageable toPageable(PaginationRequest request, Set<String> allowedSortFields) {
+        return toPageable(request, toIdentityMap(allowedSortFields));
+    }
+
+    public static Pageable toPageable(PaginationRequest request, Map<String, String> allowedSortFields) {
+        String property = allowedSortFields.get(request.sortBy());
 
         if (property == null) {
             throw new IllegalArgumentException("Invalid sort field");
         }
         Sort.Direction direction = Sort.Direction.valueOf(request.direction().name());
 
-        return org.springframework.data.domain.PageRequest.of(
+        return PageRequest.of(
                 request.page(),
                 request.size(),
                 Sort.by(direction, property)
@@ -56,6 +49,15 @@ public final class JpaPaginationMapper {
                 page.isFirst(),
                 page.isLast(),
                 page.isEmpty()
+        );
+    }
+
+    private static Map<String, String> toIdentityMap(Set<String> fields) {
+        return fields.stream().collect(
+                Collectors.toUnmodifiableMap(
+                        Function.identity(),
+                        Function.identity()
+                )
         );
     }
 }
