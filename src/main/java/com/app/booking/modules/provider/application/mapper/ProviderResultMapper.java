@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class ProviderMapper {
+public class ProviderResultMapper {
 
     private final GarageUrl garageUrl;
 

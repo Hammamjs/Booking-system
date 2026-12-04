@@ -1,4 +1,9 @@
 package com.app.booking.modules.provider.domain.model;
 
-public class ProviderSearchQuery {
+import com.app.booking.core.domain.pagination.PaginationRequest;
+
+public record ProviderSearchQuery(
+        ProviderSearchCriteria criteria,
+        PaginationRequest pagination
+) {
 }

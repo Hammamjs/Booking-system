@@ -7,7 +7,7 @@ import com.app.booking.modules.provider.infrastructure.persistence.entity.Provid
 import org.springframework.stereotype.Component;
 
 @Component
-public class ProviderMapper {
+public class ProviderPersistenceMapper {
     public Provider toDomain(ProviderJpaEntity entity) {
         return Provider.reconstitute(
                 new ProviderId(entity.getId()),

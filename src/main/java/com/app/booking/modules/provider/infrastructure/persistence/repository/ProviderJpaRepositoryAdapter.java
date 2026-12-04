@@ -1,21 +1,40 @@
 package com.app.booking.modules.provider.infrastructure.persistence.repository;
 
+import com.app.booking.core.domain.pagination.PaginationResult;
+import com.app.booking.core.infrastructure.persistence.mapper.JpaPaginationMapper;
 import com.app.booking.modules.provider.domain.model.Provider;
+import com.app.booking.modules.provider.domain.model.ProviderSearchQuery;
 import com.app.booking.modules.provider.domain.repository.ProviderRepository;
 import com.app.booking.modules.provider.infrastructure.persistence.entity.ProviderJpaEntity;
-import com.app.booking.modules.provider.infrastructure.persistence.mapper.ProviderMapper;
+import com.app.booking.modules.provider.infrastructure.persistence.mapper.ProviderPersistenceMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
-public class ProviderJpaRepositoryImpl implements ProviderRepository {
+public class ProviderJpaRepositoryAdapter implements ProviderRepository {
 
-    private final ProviderMapper mapper;
+    private static final Map<String, String> ALLOWED_SORT_FIELDS = Map.of(
+            "createdAt", "createdAt",
+            "updatedAt", "updatedAt",
+            "title", "title",
+            "contactEmail", "contactEmail",
+            "approvedAt", "approvedAt"
+    );
+    private final ProviderPersistenceMapper mapper;
     private final ProviderJpaRepository repository;
+
+    @Override
+    public PaginationResult<Provider> findAll(ProviderSearchQuery query) {
+        var specification = ProviderSpecification.search(query.criteria());
+        var pageable = JpaPaginationMapper.toPageable(query.pagination(), ALLOWED_SORT_FIELDS);
+        var result = repository.findAll(specification, pageable);
+        return JpaPaginationMapper.toResult(result, mapper::toDomain);
+    }
 
     @Override
     public Provider save(Provider provider) {
@@ -36,5 +55,10 @@ public class ProviderJpaRepositoryImpl implements ProviderRepository {
     @Override
     public void delete(UUID id) {
         repository.deleteById(id);
+    }
+
+    @Override
+    public void deleteByOwnerUserId(UUID ownerUserId) {
+        repository.deleteByOwnerUserId(ownerUserId);
     }
 }

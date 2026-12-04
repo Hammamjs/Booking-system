@@ -1,4 +1,11 @@
 package com.app.booking.modules.provider.presentation.dto;
 
-public record MarkApprovedRequest() {
+import jakarta.validation.constraints.NotNull;
+
+import java.util.UUID;
+
+public record MarkApprovedRequest(
+        @NotNull
+        UUID id
+) {
 }
